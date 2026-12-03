@@ -1,4 +1,4 @@
-# 🦹‍♂️ La Legión del Mal - Desde remoto
+# 🦹‍♂️ La Legión del Mal - Desde remoto 2
 
 > _"El mundo no se conquista con fuerza bruta, se conquista con un buen plan y control de versiones."_
 > — Lex Luthor, fundador
