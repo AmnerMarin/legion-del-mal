@@ -10,6 +10,7 @@ Somos la alianza definitiva de supervillanos. Mientras los héroes se dividen en
 ## Estructura de la organización super severa!!
 
 Propuesta de la estructura
+Prueba del ruleset
 
 ```
 📁 planes/          → Operaciones aprobadas por el Consejo
