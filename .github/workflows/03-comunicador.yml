@@ -39,25 +39,25 @@ on:
           - 🟡 Alta
           - 🔴 Crítica
 
-jobs:
-  transmitir-mensaje:
-    runs-on: ubuntu-latest
+  jobs:
+    transmitir-mensaje:
+      runs-on: ubuntu-latest
 
-    steps:
-      - name: Instalar el trasnmisor de legion
-        run: sudo apt-get install -y cosway
-      
-      - name: Imprimir inputs
-        run: |
-          echo "================================"
-          echo "    Transmisión interceptada"
-          echo "================================"
-          echo ""
-          echo "De: ${{ inputs.villano}}"
-          echo ""
-          echo "Fecha: $(date -u +"%d/%m/%Y - %H:%M UTC")"
-          echo "----- Mensaje ----"
-          cowsay -f "${{ inputs.cow_character }}" "${{ inputs.mensaje }}"
-          echo ""
-          echo "--- ${{ inputs.villano}}"
-          echo "..."
+      steps:
+        - name: Instalar el trasnmisor de legion
+          run: sudo apt-get install -y cosway
+        
+        - name: Imprimir inputs
+          run: |
+            echo "================================"
+            echo "    Transmisión interceptada"
+            echo "================================"
+            echo ""
+            echo "De: ${{ inputs.villano}}"
+            echo ""
+            echo "Fecha: $(date -u +"%d/%m/%Y - %H:%M UTC")"
+            echo "----- Mensaje ----"
+            cowsay -f "${{ inputs.cow_character }}" "${{ inputs.mensaje }}"
+            echo ""
+            echo "--- ${{ inputs.villano}}"
+            echo "..."
