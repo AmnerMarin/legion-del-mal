@@ -28,8 +28,8 @@ on:
           - eyes
           - ghostbusters
           - dragon
-          - fox
-          - king
+          - tux
+          - vader
 
       prioridad:
         description: "Nivel de prioridad"
