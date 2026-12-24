@@ -2,9 +2,9 @@ name: comunicador de la legion
 
 on:
   push:
-    inputs:
+    workflow_dispatch:
       villano:
-        descripcion : "Nombre del vilano"
+        description : "Nombre del vilano"
         required: true
         type: choice
         options:
@@ -15,7 +15,7 @@ on:
           - "Dormammu"
       
       mensaje:
-        descripcion: "Mensaje a enviar"
+        description: "Mensaje a enviar"
         required: true
         default: "La misión fué un éxito"
 
@@ -39,13 +39,13 @@ on:
           - 🟡 Alta
           - 🔴 Crítica
 
-  jobs:
+jobs:
     transmitir-mensaje:
       runs-on: ubuntu-latest
 
       steps:
         - name: Instalar el trasnmisor de legion
-          run: sudo apt-get install -y cosway
+          run: sudo apt-get install -y cowsay
         
         - name: Imprimir inputs
           run: |
@@ -60,4 +60,4 @@ on:
             cowsay -f "${{ inputs.cow_character }}" "${{ inputs.mensaje }}"
             echo ""
             echo "--- ${{ inputs.villano}}"
-            echo "..."
+            echo "..." 
