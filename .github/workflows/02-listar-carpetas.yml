@@ -1,7 +1,7 @@
 name: acceder a carpetas
 
 on:
-  push
+  workflow_dispatch:
 
 jobs:
 
@@ -15,4 +15,4 @@ jobs:
       
       # 2. A partir de aquí, los archivos del repo ya existen en el runner
       - name: Verificar archivos descargados
-        run: ls -la
+        run: ls -la 
