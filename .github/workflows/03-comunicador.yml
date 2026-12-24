@@ -25,11 +25,21 @@ on:
         required: true
         type: choice
         options:
+          - default
+          - tux
+          - dragon
+          - vader
           - eyes
           - ghostbusters
-          - dragon
-          - tux
-          - vader
+          - skeleton
+          - stegosaurus
+          - turtle
+          - moose
+          - sheep
+          - bunny
+          - elephant
+          - koala
+          - satanic
 
       prioridad:
         description: "Nivel de prioridad"
