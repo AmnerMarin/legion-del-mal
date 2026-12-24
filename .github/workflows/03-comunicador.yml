@@ -1,10 +1,10 @@
 name: comunicador de la legion
 
 on:
-  push:
-    workflow_dispatch:
+  workflow_dispatch:
+    inputs:
       villano:
-        description : "Nombre del vilano"
+        description: "Nombre del villano"
         required: true
         type: choice
         options:
@@ -13,14 +13,15 @@ on:
           - "Loki"
           - "Hela"
           - "Dormammu"
-      
+
       mensaje:
         description: "Mensaje a enviar"
         required: true
-        default: "La misión fué un éxito"
+        type: string
+        default: "La misión fue un éxito"
 
       cow_character:
-        description: 'Como mostrar el cow character'
+        description: "Como mostrar el cow character"
         required: true
         type: choice
         options:
@@ -31,7 +32,7 @@ on:
           - king
 
       prioridad:
-        description: 'Nivel de prioridad'
+        description: "Nivel de prioridad"
         required: true
         type: choice
         options:
@@ -40,24 +41,31 @@ on:
           - 🔴 Crítica
 
 jobs:
-    transmitir-mensaje:
-      runs-on: ubuntu-latest
+  transmitir-mensaje:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Instalar el trasnmisor de legion
-          run: sudo apt-get install -y cowsay
-        
-        - name: Imprimir inputs
-          run: |
-            echo "================================"
-            echo "    Transmisión interceptada"
-            echo "================================"
-            echo ""
-            echo "De: ${{ inputs.villano}}"
-            echo ""
-            echo "Fecha: $(date -u +"%d/%m/%Y - %H:%M UTC")"
-            echo "----- Mensaje ----"
-            cowsay -f "${{ inputs.cow_character }}" "${{ inputs.mensaje }}"
-            echo ""
-            echo "--- ${{ inputs.villano}}"
-            echo "..." 
+    steps:
+      - name: Instalar el transmisor de la legión
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cowsay
+
+      - name: Imprimir inputs
+        env:
+          VILLANO: ${{ inputs.villano }}
+          MENSAJE: ${{ inputs.mensaje }}
+          COW: ${{ inputs.cow_character }}
+          PRIORIDAD: ${{ inputs.prioridad }}
+        run: |
+          echo "================================"
+          echo "    Transmisión interceptada"
+          echo "================================"
+          echo ""
+          echo "De: $VILLANO"
+          echo "Prioridad: $PRIORIDAD"
+          echo "Fecha: $(date -u +"%d/%m/%Y - %H:%M UTC")"
+          echo "----- Mensaje ----"
+          /usr/games/cowsay -f "$COW" "$MENSAJE"
+          echo ""
+          echo "--- $VILLANO"
+          echo "..."
